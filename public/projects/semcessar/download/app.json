@@ -1,0 +1,5 @@
+{
+  "version": "1.3.0",
+  "description": "# Release Notes\n\nTodas as mudanças notáveis neste projeto serão documentadas neste arquivo.\n\n## [1.3.0] - 2026-04-21\n\n### 🚀 Novidades\n- **Personalização de Leitura**: Adição de modal de preferências que permite alterar o tamanho da fonte, alinhamento, família tipográfica e tema (Branco, Sépia, Verde, Escuro, Preto).\n- **Melhoria na Navegação**: Otimização do carregamento dos capítulos e melhor organização dos livros.",
+  "apk": "download/app-v1.3.0.apk"
+}

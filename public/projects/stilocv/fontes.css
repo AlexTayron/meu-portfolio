@@ -1,0 +1,81 @@
+/* Definindo as fontes locais com @font-face */
+@font-face {
+    font-family: 'SohoGothicPro';
+    src: url('./fonts/SohoGothicPro-Bold.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Bold.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Bold.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Bold.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro';
+    src: url('./fonts/SohoGothicPro-Light.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Light.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Light.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Light.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Light.ttf') format('truetype');
+    font-weight: lighter;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro';
+    src: url('./fonts/SohoGothicPro-Medium.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Medium.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Medium.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Medium.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro';
+    src: url('./fonts/SohoGothicPro-Regular.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Regular.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Regular.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Regular.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro';
+    src: url('./fonts/SohoGothicPro-Thin.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Thin.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Thin.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Thin.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+}
+
+/* Usando as fontes com variáveis */
+:root {
+    --font-bold: 'SohoGothicPro', sans-serif;
+    --font-light: 'SohoGothicPro', sans-serif;
+    --font-medium: 'SohoGothicPro', sans-serif;
+    --font-regular: 'SohoGothicPro', sans-serif;
+    --font-thin: 'SohoGothicPro', sans-serif;
+}
+
+/* Exemplo de aplicação no body e outros elementos */
+bold {
+    font-family: var(--font-regular);
+}
+
+h1 {
+    font-family: var(--font-bold);
+}
+
+p {
+    font-family: var(--font-light);
+}
+
+strong {
+    font-family: var(--font-medium);
+}

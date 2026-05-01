@@ -1,0 +1,366 @@
+/* Definindo as fontes locais com @font-face */
+@font-face {
+    font-family: 'SohoGothicPro-Bold';
+    src: url('./fonts/SohoGothicPro-Bold.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Bold.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Bold.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Bold.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro-Light';
+    src: url('./fonts/SohoGothicPro-Light.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Light.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Light.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Light.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Light.ttf') format('truetype');
+    font-weight: lighter;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro-Medium';
+    src: url('./fonts/SohoGothicPro-Medium.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Medium.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Medium.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Medium.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro-Regular';
+    src: url('./fonts/SohoGothicPro-Regular.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Regular.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Regular.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Regular.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'SohoGothicPro-Thin';
+    src: url('./fonts/SohoGothicPro-Thin.eot'); /* Para IE */
+    src: url('./fonts/SohoGothicPro-Thin.eot?#iefix') format('embedded-opentype'),
+         url('./fonts/SohoGothicPro-Thin.woff2') format('woff2'),
+         url('./fonts/SohoGothicPro-Thin.woff') format('woff'),
+         url('./fonts/SohoGothicPro-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+}
+/* Custom CSS */
+.hero-section {
+    background-image: url('./img/logoEk.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 50vh;
+    padding-top: 60px; /* Ajusta o conteúdo para não ficar embaixo do menu fixo */
+}
+
+.hero-section .logo {
+    position: absolute;
+    top: 7px;
+    left: 20px;
+}
+
+.navbar {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    z-index: 1050; /* Garantir que o menu fique acima de outros elementos */
+    font-size: 24px;
+    background-color: #f8f9fa;
+}
+
+.navbar-nav {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 20px;
+    width: 56%;
+}
+
+.navbar-nav .nav-link {
+    color: orange !important; /* Cor laranja para o menu */
+}
+.card{
+    background-color: transparent;
+    border: none;
+    color: #fff;
+}
+.card-title{
+    font-family: SohoGothicPro-Bold;
+    color: #fff;
+}
+.btn-primary{
+    background: linear-gradient(to bottom, rgb(54, 53, 53) 20%, black);
+    border: none;
+}
+/* Estilo da barra de rolagem no container de serviços */
+.cards-container {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1rem;
+    padding: 1rem 0;
+    scrollbar-width: thin; /* Para navegadores que suportam */
+    scrollbar-color: #FF4500 #FFA500; /* Cor da barra e do fundo */
+}
+
+/* Barra de rolagem para navegadores baseados em WebKit (Chrome, Safari) */
+.cards-container::-webkit-scrollbar {
+    height: 10px; /* Altura da barra de rolagem */
+}
+
+.cards-container::-webkit-scrollbar-track {
+    background: #FFA500; /* Cor de fundo da área de rolagem */
+    border-radius: 5px;
+}
+
+.cards-container::-webkit-scrollbar-thumb {
+    background-color: #FF4500; /* Cor da barra de rolagem */
+    border-radius: 5px; /* Bordas arredondadas */
+    border: 2px solid #FFA500; /* Espaçamento para destacar */
+}
+
+.cards-container::-webkit-scrollbar-thumb:hover {
+    background-color: #FF6347; /* Cor ao passar o mouse */
+}
+
+/* Para navegadores modernos que não suportam WebKit */
+.cards-container {
+    scrollbar-width: thin; /* Barra mais fina */
+    scrollbar-color: #FF4500 #FFA500; /* Cor principal e de fundo */
+}
+
+
+/* Container com cards alinhados horizontalmente */
+.cards-container {
+    display: flex;
+    flex-wrap: nowrap; /* Evita quebra de linha */
+    overflow-x: auto; /* Habilita a rolagem horizontal */
+    gap: 1rem; /* Espaço entre os cards */
+    padding: 1rem 0; /* Espaço interno */
+}
+
+/* Estilo dos cards */
+.cards-container .card {
+    flex: 0 0 auto; /* Garante que o card não redimensione */
+    width: 300px; /* Largura fixa para os cards */
+}
+
+.card img {
+    max-height: 200px;
+    object-fit: cover;
+}
+
+.portfolio img {
+    width: 100%;
+    cursor: pointer;
+}
+
+.portfolio img:hover {
+    opacity: 0.7;
+}
+
+.footer {
+    display: flex; /* Ativa o layout flexível */
+    align-items: center; /* Alinha o conteúdo verticalmente */
+    justify-content: space-between; /* Espaça os itens horizontalmente */
+    background-color: #f8f9fa;
+    padding: 20px;
+}
+
+.footer .logo {
+    display: flex;
+    align-items: center; /* Alinha a logo verticalmente */
+}
+
+.footer .logo img {
+    max-height: 50px; /* Ajuste conforme necessário */
+    margin-right: 10px; /* Espaço entre a logo e o texto */
+}
+
+.footer p {
+    margin: 0;
+    text-align: center;
+    flex: 1; /* Permite que o texto centralize entre os itens */
+}
+
+#sobre p{
+    font-family: 'SohoGothicPro-Regular' !important;
+}
+#sobre .d-flex {
+    display: flex;
+    align-items: flex-start; /* Alinha o texto e a imagem pela parte superior */
+    gap: 20px; /* Espaço entre a imagem e o texto */
+}
+
+#sobre .image-container {
+    max-width: 500px; /* Ajuste para controlar o tamanho da imagem */
+    flex-shrink: 0; /* Impede que a imagem seja redimensionada */
+}
+
+#sobre .image-container img {
+    width: 100%; /* Garante que a imagem seja responsiva */
+    height: auto;
+}
+
+#sobre .text-container {
+    flex: 1; /* Faz com que o texto ocupe o espaço restante */
+}
+
+h1{
+    font-family: 'SohoGothicPro-Thin' !important;
+    font-size: 4.375em;
+    margin-bottom: 0 0 42px;
+}
+h2{
+    font-family: 'SohoGothicPro-Thin';
+    margin-bottom: 42px;
+}
+.bold{
+    font-family: 'SohoGothicPro-Medium';
+}
+#servicos {
+    background-color: #FFA500; /* Cor laranja */
+    padding: 3rem 1rem; /* Espaçamento interno */
+    margin: 0; /* Remove qualquer margem */
+    width: 100%; /* Garante que o fundo ocupe toda a largura */
+}
+#trabalhos{
+    background-color: #FFA500; /* Cor laranja */
+    padding: 3rem 1rem; /* Espaçamento interno */
+    margin: 0; /* Remove qualquer margem */
+    width: 100%; /* Garante que o fundo ocupe toda a largura */  
+}
+
+.bg-orange {
+    background-color: #FFA500;
+}
+.container{
+    position: relative;
+    width: 960px;
+    margin: 0 auto;
+    padding: 0;
+}
+.container .five .columns{
+    width: 280px;
+}
+.container.blocos {
+    display: flex;
+    justify-content: space-between; /* Espaçamento uniforme */
+    align-items: stretch; /* Garante que todos os itens tenham a mesma altura */
+    gap: 20px; /* Espaçamento entre colunas */
+    padding: 20px;
+}
+
+.container.blocos .columns {
+    flex: 1; /* Faz com que os itens ocupem espaços iguais */
+    text-align: start; /* Centraliza o conteúdo de texto */
+    display: flex;
+    flex-direction: column; /* Permite organizar o conteúdo verticalmente */
+    align-items: start; /* Centraliza horizontalmente o conteúdo */
+    padding: 10px; /* Espaçamento interno */
+    min-height: 150px; /* Define uma altura mínima igual para todos os itens */
+}
+.container.blocos .columns h1{
+    font-family: 'SohoGothicPro-Bold' !important;
+}
+
+
+
+.blocos{
+    margin-top: 141px;
+}
+
+.blocos h1{
+    font-size: 18px;
+    color: black !important;
+    font-family: SohoGothicPro-Bold;
+    margin-bottom: 10px;
+}
+#contato p{
+    font-family: SohoGothicPro-Light;
+}
+
+
+
+
+/* Media Queries para Responsividade */
+@media (max-width: 990px) {
+    .navbar-nav {
+        width: 100%; /* Ajusta a largura do menu para ocupar toda a tela */
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 18px; /* Ajusta o tamanho da fonte para telas menores */
+        margin: 10px 0;
+    }
+
+    .hero-section {
+        height: 27vh; /* Reduz a altura da seção hero em telas pequenas */
+    }
+
+    .hero-section .logo {
+        top: 7px; /* Ajuste na posição da logo para melhor visibilidade */
+        left: 10px;
+        width: 80px;
+    }
+
+    .card img {
+        max-height: 180px; /* Ajusta o tamanho das imagens das cards */
+    }
+
+    .portfolio img {
+        max-height: 250px;
+    }
+
+    /* Ajustes para os textos do footer */
+    .footer p {
+        font-size: 14px;
+    }
+
+    /* Ajustes na seção de Serviços */
+    .row-cols-md-3 {
+        row-gap: 20px; /* Espaçamento entre as colunas */
+    }
+
+    .row-cols-1 {
+        padding: 0 10px;
+    }
+
+    .row-cols-md-4 {
+        grid-template-columns: repeat(2, 1fr); /* Ajusta o número de colunas em telas menores */
+    }
+}
+
+@media (max-width: 576px) {
+
+    .hero-section {
+        background-image: url('./img/logoEk.jpg');
+        background-position: center;  /* Centraliza a imagem */
+        background-repeat: no-repeat;  /* Impede que a imagem se repita */
+        background-attachment: scroll;  /* Remove o efeito de fixação da imagem */
+
+    }
+    .navbar-nav {
+        font-size: 16px; /* Reduz a fonte para dispositivos muito pequenos */
+    }
+
+    .footer {
+        font-size: 12px; /* Reduz o tamanho da fonte no rodapé */
+    }
+
+    .navbar-toggler {
+    padding: 0.25rem 0.25rem !important;
+}
+}
