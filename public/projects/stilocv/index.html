@@ -1,259 +1,885 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Stilo Comunicação Visual</title>
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-		integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	<link rel="stylesheet" href="styles.css">
-	<link rel="icon" href="favicon.png" type="image/x-icon">
-</head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STILO Comunicação Visual em Betim-MG. Especialistas em Fachadas de ACM, Letra Caixa, Adesivos, Placas e Envelopamento. 14 anos de qualidade. Orçamento Rápido.">
+    <meta name="keywords" content="comunicação visual betim, fachada acm, letra caixa, letra 3d, letreiro luminoso, adesivos, placas, envelopamento de frota, stilo comunicação visual">
+    <meta name="author" content="STILO COMUNICAÇÃO VISUAL">
+    <meta name="robots" content="index, follow">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="STILO | Fachadas em ACM, Letra Caixa e Comunicação Visual em Betim">
+    <meta property="og:description" content="Transforme a imagem da sua empresa. Fachadas modernas, letras 3D luminosas, adesivos e muito mais. Solicite seu orçamento!">
+    <meta property="og:image" content="img/logo.png">
+    
+    <title>STILO | Fachadas em ACM, Letra Caixa e Comunicação Visual em Betim-MG</title>
+    
+    <link rel="icon" href="favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Paleta de Cores Profissional */
+            --primary: #111827;      /* Preto/Azul muito escuro */
+            --primary-light: #1f2937; 
+            --accent: #FF6B00;       /* Laranja Forte para destaque e chamadas */
+            --accent-dark: #e65c00;
+            --text-body: #374151;    /* Cinza escuro para textos longos */
+            --text-light: #9ca3af;   /* Cinza claro para detalhes */
+            --white: #ffffff;
+            --bg-light: #f3f4f6;     /* Cinza muito claro para fundos de seção */
+            --whatsapp: #25D366;     /* Verde oficial do WhatsApp */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .btn, .logo, .nav-link, .stat-number {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* --- Utilitários --- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .text-center { text-align: center; }
+        .text-highlight { color: var(--accent); }
+        .text-white { color: var(--white); }
+        
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-body);
+        }
+        
+        /* --- Botões --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-whatsapp:hover {
+            background: #1ebc57;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-outline-white {
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: transparent;
+        }
+        
+        .btn-outline-white:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- Top Bar (Barra Superior) --- */
+        .top-bar {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 10px 0;
+            font-size: 0.85rem;
+        }
+        
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .top-bar a {
+             color: var(--text-light);
+             text-decoration: none;
+             margin-left: 15px;
+             transition: color 0.3s;
+        }
+        
+        .top-bar a:hover { color: var(--accent); }
+
+        /* --- Header/Menu --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0; /* Ajustado levemente para acomodar o logo */
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            letter-spacing: -1px;
+        }
+        
+        /* Estilo para a imagem do logo */
+        .logo img {
+            height: 50px;
+            width: auto;
+            margin-right: 10px;
+        }
+
+        .logo span { color: var(--accent); }
+        
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after { width: 100%; }
+        
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .phone-display {
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Hero Section (Banner Principal) --- */
+        .hero {
+            /* Imagem de fundo de uma fachada moderna noturna */
+            background: linear-gradient(to right, rgba(17, 24, 39, 0.9), rgba(17, 24, 39, 0.7)), url('https://images.unsplash.com/photo-1565514020125-10eb0bbd1a6c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 160px 0 120px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: #d1d5db;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-badge {
+            background: rgba(255, 107, 0, 0.2);
+            color: var(--accent);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid var(--accent);
+        }
+        
+        .hero-buttons {
+             display: flex;
+             gap: 15px;
+             flex-wrap: wrap;
+        }
+
+        /* --- Seção de Estatísticas/Confiança --- */
+        .stats-section {
+            background: var(--primary);
+            padding: 60px 0;
+            margin-top: -50px; /* Sobrepor o Hero */
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-item:last-child { border-right: none; }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* --- Seção de Produtos (O Core da Home) --- */
+        .products-section {
+            background-color: var(--bg-light);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom-color: var(--accent);
+        }
+        
+        .product-card.featured {
+            border: 2px solid var(--accent);
+        }
+        
+        .product-img-wrapper {
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.08);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .product-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        
+        .product-desc {
+            margin-bottom: 20px;
+            color: var(--text-body);
+            font-size: 1rem;
+            flex-grow: 1;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .product-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-body);
+            font-weight: 500;
+        }
+        
+        .product-features li svg {
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        /* --- Seção CTA Final --- */
+        .cta-final {
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            text-align: center;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 80px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-about p {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        .footer-title {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .footer-links a {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 8px 0;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover { color: var(--accent); }
+        
+        .footer-contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        
+        .footer-contact-item svg {
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            padding-top: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Botão Flutuante do WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background-color: var(--whatsapp);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        /* --- Botão Menu Mobile --- */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Responsividade --- */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        }
+        
+        @media (max-width: 768px) {
+            .top-bar, .phone-display { display: none; }
+            
+            .mobile-menu-btn { display: block; }
+            
+            .nav-menu {
+                display: none; /* Escondido por padrão no mobile */
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 15px;
+            }
+
+            .header-content { padding: 10px 20px; }
+            .hero { padding: 100px 0 60px; text-align: center; }
+            .hero-content { margin: 0 auto; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-badges, .hero-buttons { justify-content: center; }
+            
+            .stats-section { margin-top: 0; padding: 40px 0; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .stat-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .stat-item:last-child { border-bottom: none; }
+
+            .products-grid { grid-template-columns: 1fr; }
+            .section-header h2 { font-size: 2rem; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            
+            .header-cta .btn { padding: 10px 20px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
 <body>
 
-	<!-- Section 1: Hero with Image and Navbar -->
-	<section class="hero-section d-flex flex-column justify-content-center align-items-center">
-		<div class="d-flex justify-content-between align-items-center w-100">
-			<nav class="navbar navbar-expand-lg navbar-light text-orange">
-				<div class="logo">
-					<img src="img/logo.png" alt="Stilo Logo" class="img-fluid"> <!-- Substitua com o caminho da logo -->
-				</div>
-				<!-- Toggle button for mobile -->
-				<button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
-					data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-					aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="logo">
-					<img src="img/logo.png" alt="Stilo Logo" class="img-fluid"> <!-- Substitua com o caminho da logo -->
-				</div>
-				<!-- Navbar links -->
-				<div class="collapse navbar-collapse" id="navbarNav">
-					<ul class="navbar-nav ms-auto">
-						<li><a href="#home" class="nav-link">Home</a></li>
-						<li><a href="#sobre" class="nav-link">A Stilo</a></li>
-						<li><a href="#servicos" class="nav-link">Serviços</a></li>
-						<li><a href="#clientes" class="nav-link">Clientes</a></li>
-						<li><a href="#contato" class="nav-link">Contato</a></li>
-					</ul>
-				</div>
-			</nav>
-		</div>
-	</section>
-	
-	<!-- Section 2: Sobre a Stilo -->
-	<section id="sobre" class="container py-5 text-end">
-		<h2>
-			<span class="bold">Com mais de 10 anos</span> de atuação nos diversos <br> segmentos da comunicação visual.
-		</h2>
-		<div class="d-flex align-items-start">
-			<div class="image-container">
-				<img src="img/balao.png" alt="Balão" class="img-fluid">
-			</div>
-			<article class="text-container ms-4">
-				<p>
-					A Stilo é uma empresa moderna, tecnologicamente muito bem estruturada e capacitada a projetar, desenvolver e executar todos os serviços em comunicação visual para a sua empresa.<br><br>
-					Atuando em todo Brasil e tendo como sede Ribeirão Preto, a Stilo nesse período executou importantes projetos para grandes empresas, agências de propaganda, escritórios de deStilo e de arquitetura, consultorias de marca e os resultados destes projetos fortaleceram e estreitaram o relacionamento com os seus clientes, tornando a Stilo uma provedora de soluções inteligentes e extremamente confiáveis quando o assunto é sinalização.
-				</p>
-			</article>
-		</div>
-	</section>
-	
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div>
+                <span>📍 Atendendo Betim e toda Grande BH com excelência.</span>
+            </div>
+            <div>
+                 <span>✉️ contato@stilocv.com.br</span>
+                 <a href="tel:+5531996563231">📞 (31) 99656-3231</a>
+            </div>
+        </div>
+    </div>
 
-	<!-- Section 3: Serviços -->
-	<section id="servicos" class="py-5 bg-orange">
-		<div class="container">
-			<h1 class="text-white text-center">Serviços</h1>
-			<h2 class="text-white text-center"><span class="bold">A Stilo oferece tudo que você precisa</span> em comunicão visual.</h2>
-			<div class="cards-container">
-				<div class="card">
-					<img src="img/totensepaineis.png" class="card-img-top" alt="Totens e Painéis">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Totens e Painéis</h5>
-						<p class="card-text text-center">Ferramentas de sinalização e divulgação adaptáveis a diferentes formatos, aliando excelente durabilidade à visibilidade desejada para sua marca.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/sinalizacao.png" class="card-img-top" alt="Sinalização">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Sinalização</h5>
-						<p class="card-text text-center">Essenciais para a comunicação de uma empresa, as fachadas funcionam como um "outdoor", auxiliando na lembrança de marca.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/decoracao.png" class="card-img-top" alt="Decoração">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Decoração</h5>
-						<p class="card-text text-center">Projetos de decoração com complexidade avançada, recortes e acabamentos especiais que exijam montagens e instalações diferenciadas.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/mobiliarios.png" class="card-img-top" alt="Soluções em displays, expositores para pontos de venda, mobiliário corporativo, sinalização interna e externa são apenas algumas das peças que oferecemos ao mercado.">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Mobiliários</h5>
-						<p class="card-text text-center">Soluções em displays, expositores para pontos de venda, mobiliário corporativo, sinalização interna e externa são apenas algumas das peças que oferecemos ao mercado.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/2013-10-25-2027.png" class="card-img-top" alt="A Stilo possui os mais modernos equipamentos para confecção de displays nos diversos materiais, como pvc, mdf, acrílico, alumínio, ferros e etc.">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Displays</h5>
-						<p class="card-text text-center">A Stilo possui os mais modernos equipamentos para confecção de displays nos diversos materiais, como pvc, mdf, acrílico, alumínio, ferros e etc.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/2013-10-25-2028.png" class="card-img-top" alt="Altos investimentos em impressoras de grandes formatos e equipamentos de corte e solda de aço, possibilitam a produção de totens e painéis com excelentes resultados.">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">PDV</h5>
-						<p class="card-text text-center">Altos investimentos em impressoras de grandes formatos e equipamentos de corte e solda de aço, possibilitam a produção de totens e painéis com excelentes resultados.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<div class="card">
-					<img src="img/2013-10-25-2029.png" class="card-img-top" alt="Material bem resistente e reutilizável em várias ocasiões, visibilidade à longa distância, facilidade para locomoção e maior exposição de sua marca.">
-					<div class="card-body text-center">
-						<h5 class="card-title text-center">Feiras e Eventos</h5>
-						<p class="card-text text-center">Material bem resistente e reutilizável em várias ocasiões, visibilidade à longa distância, facilidade para locomoção e maior exposição de sua marca.</p>
-						<a href="#" class="btn btn-primary">Saiba Mais</a>
-					</div>
-				</div>
-				<!-- Adicione quantos cards desejar -->
-			</div>
-		</div>
-	</section>
-	
-	<!-- Section 4: Clientes -->
-	<section id="clientes" class="container py-5">
-		<h1 class="text-center">CLIENTES</h1>
-		<h2 class="text-center"><span class="bold">Conheça</span> alguns de nossos clientes e empresas atendidas.</h2>
-		<div class="row row-cols-1 row-cols-md-4 g-4 text-center">
-			<div class="col">
-				<img src="img/movida.png" class="img-fluid" alt="Cliente 4">
-			</div>
-			<div class="col">
-				<img src="img/vivo_1.png" class="img-fluid" alt="Cliente 2">
-			</div>
-			<div class="col">
-				<img src="img/senac.png" class="img-fluid" alt="Cliente 3">
-			</div>
-			<div class="col">
-				<img src="img/nestle.png" class="img-fluid" alt="Cliente 4">
-			</div>
-			<div class="col">
-				<img src="img/mrv.png" class="img-fluid" alt="Cliente 4">
-			</div>
-			<div class="col">
-				<img src="img/cultura.png" class="img-fluid" alt="Cliente 4">
-			</div>
-			<div class="col">
-				<img src="img/coca_1.png" class="img-fluid" alt="Cliente 4">
-			</div>
-			<div class="col">
-				<img src="img/wizard.png" class="img-fluid" alt="Cliente 1">
-			</div>
-		</div>
-	</section>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <img src="img/logo.png" alt="STILO Comunicação Visual">
+            </a>
+            
+            <nav>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#produtos" class="nav-link">Nossas Soluções</a></li>
+                    <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-cta">
+                <a href="tel:+5531996563231" class="phone-display">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.05 12.05 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.05 12.05 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    (31) 99656-3231
+                </a>
+                <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." class="btn btn-primary">
+                    Orçamento
+                </a>
+            </div>
+        </div>
+    </header>
 
-	<!-- Section 5: Trabalhos -->
-	<section id="trabalhos" class="py-5 bg-orange">
-		<div class="container">
-			<h1 class="text-center">Trabalhos</h1>
-		<h2 class="text-center"><span class="bold">Conheça</span> nossos trabalhos e serviços! Há mais de 10 anos oferecendo soluções personalizadas para comunicação visual.</h2>
-		<div class="row">
-			<div class="col-md-4">
-				<div class="portfolio">
-					<img src="img/totensepaineis.png" alt="Trabalho 1" class="img-fluid" data-bs-toggle="modal"
-						data-bs-target="#modalTrabalho1">
-				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="portfolio">
-					<img src="img/totensepaineis.png" alt="Trabalho 2" class="img-fluid" data-bs-toggle="modal"
-						data-bs-target="#modalTrabalho2">
-				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="portfolio">
-					<img src="img/totensepaineis.png" alt="Trabalho 3" class="img-fluid" data-bs-toggle="modal"
-						data-bs-target="#modalTrabalho3">
-				</div>
-			</div>
-		</div>
-		</div>
-	</section>
+    <script>
+        // Lógica simples para o menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
 
-	<!-- Modal for Image Expansion -->
-	<div class="modal fade" id="modalTrabalho1" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-		<div class="modal-dialog modal-lg">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="modalLabel">Trabalho 1</h5>
-					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-				</div>
-				<div class="modal-body">
-					<img src="trabalho1.jpg" class="img-fluid" alt="Trabalho 1">
-				</div>
-			</div>
-		</div>
-	</div>
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
 
-	<!-- Section 6: Contato -->
-	<section id="contato" class="container py-5">
-		<h1 class="text-center">Contato</h1>
-		<h2 class="text-center"><span class="bold">Entre em contato</span> com nossa equipe</h2>
-		<div class="container text-center justify-content-between">
-			<a href="https://wa.me/123456789">
-				<img src="img/whatsapp-svgrepo-com.svg" alt="" style="    width: 50px;
-				height: 50px;
-				filter: brightness(1.5) hue-rotate(30deg);"></a>
-			<a href="https://instagram.com"><img src="img/instagram-svgrepo-com.svg" alt="" style="width: 50px;
-				height: 50px;
-				filter: brightness(1.5) hue-rotate(30deg);"></a>
-		</div>
-		<div class="container blocos">
-			<div class="columns">
-				<h1>STILO COMUNICAÇÃO VISUAL</h1>
-				<p>Rua avenca, 34 <br>
-				   Jd. Alterosa 2ª Seção - Betim - MG <br>
-				   CEP 32673-332
-				</p>
-			</div>
-			<div class="columns">
-				<h1>E-mail</h1>
-				<p>contato@stilocv.com.br</p>
-			</div>
-			<div class="columns">
-				<h1>Tel</h1>
-				<p>31 98673-8195</p>
-			</div>
-		</div>
-		
-	</section>
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
 
-	<!-- Footer -->
-	<footer class="footer">
-		<div class="logo">
-			<img src="img/logo.png" alt="Stilo Logo" class="img-fluid"> <!-- Substitua com o caminho da logo -->
-		</div>
-		<p>2025 © Stilo Comunicação Visual · Todos os direitos reservados</p>
-	</footer>
-	
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <span class="hero-badge">💎 Especialistas em ACM</span>
+                    <span class="hero-badge">⭐ 14 Anos de Mercado</span>
+                </div>
+                <h1>Sua Empresa Merece Uma Fachada que <span class="text-highlight">Vende</span>.</h1>
+                <p>A primeira impressão é a que fica. Transforme a identidade visual do seu negócio com quem entende de fachadas de alto padrão, letras caixa e comunicação visual estratégica em Betim.</p>
+                
+                <div class="hero-buttons">
+                    <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20quero%20um%20projeto%20para%20minha%20fachada." class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        Falar com Especialista
+                    </a>
+                    <a href="#produtos" class="btn btn-outline-white">Ver Nossas Soluções</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-	<!-- JS, Popper, and Bootstrap Bundle -->
-	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"
-		integrity="sha384-B4gt1jrGC7Jh4AgJ1L5rHeqF6ATJ4mXlQBycB8c1A5zN/6sAH8yXHX9hG4iG5Vb7"
-		crossorigin="anonymous"></script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-		crossorigin="anonymous"></script>
+    <section class="stats-section" id="diferenciais">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">+14 Anos</span>
+                <span class="stat-label">De experiência em Betim</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Própria</span>
+                <span class="stat-label">Fabricação e Instalação</span>
+            </div>
+             <div class="stat-item">
+                <span class="stat-number">Premium</span>
+                <span class="stat-label">Materiais de Alta Durabilidade</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">Ágil</span>
+                <span class="stat-label">Compromisso com Prazos</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding products-section" id="produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Soluções Completas para sua Marca</h2>
+                <p>Da fachada imponente aos detalhes internos. Confira nossa linha completa de produtos de comunicação visual.</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card featured">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Carro Chefe</span>
+                        <img src="img/img_66c79c0274827.jpg" alt="Fachada em ACM Moderna" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Fachadas em ACM</h3>
+                        <p class="product-desc">Modernidade, durabilidade e impacto visual. O revestimento em Alumínio Composto (ACM) é a solução ideal para renovar a frente da sua empresa com acabamento premium e alta resistência ao tempo.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Design Moderno e Limpo</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Alta Durabilidade Externa</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Valorização do Imóvel</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20Fachada%20em%20ACM." class="btn btn-primary" style="width: 100%;">Cotar Fachada</a>
+                    </div>
+                </div>
+
+                <div class="product-card featured">
+                    <div class="product-img-wrapper">
+                        <span class="product-tag">Alto Impacto</span>
+                        <img src="img/fabricação-letra-caixa-acrilico-luz-led-santa-catarina.jpg" alt="Letreiro Luminoso Letra Caixa" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Letra Caixa & Luminosos</h3>
+                        <p class="product-desc">Dê volume e luz à sua marca. Letras em 3D fabricadas em aço inox, galvanizado, acrílico ou PVC, com opções de iluminação LED (frontlight ou backlight) para destacar sua empresa dia e noite.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Efeito 3D Premium</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Iluminação LED Econômica</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Diversos Materiais e Acabamentos</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20para%20Letra%20Caixa." class="btn btn-primary" style="width: 100%;">Cotar Letra Caixa</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://adesivos.atitudesigns.com.br/imagens/servico-de-envelopamento-de-veiculos-propaganda.jpg" alt="Envelopamento de Veículo e Adesivos" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Adesivos & Envelopamento</h3>
+                        <p class="product-desc">Impressão digital de alta resolução para vitrines, paredes e envelopamento de frotas. Transforme seus veículos e espaços em ferramentas de marketing móvel.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Vinil de Alta Performance</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Envelopamento de Frota</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Adesivo Perfurado para Vidros</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Tenho%20interesse%20em%20Adesivos%20e%20Envelopamento" class="btn btn-primary" style="width: 100%;">Cotar Adesivos</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1572021335469-31706a17aaef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Placas de Sinalização Corporativa" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Placas & Sinalização Interna</h3>
+                        <p class="product-desc">Organize e identifique sua empresa com profissionalismo. Placas para portas, setores, sinalização de segurança (NRs), totens internos e diretórios em acrílico, PS ou metal.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Sinalização de Segurança</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Placas de Identificação</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Corte a Laser e CNC</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Tenho%20interesse%20em%20Placas%20de%20Sinaliza%C3%A7%C3%A3o" class="btn btn-primary" style="width: 100%;">Cotar Placas</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Impressão de Lonas e Banners" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Banners & Promocionais</h3>
+                        <p class="product-desc">Soluções rápidas para eventos e promoções. Banners em lona, faixas de rua, roll-ups e backdrops com impressão de qualidade fotográfica para destacar sua mensagem.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Lona Brilho ou Fosca</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Roll-ups e Cavaletes</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Impressão Grande Formato</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Tenho%20interesse%20em%20Banners" class="btn btn-primary" style="width: 100%;">Cotar Banners</a>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Papel de Parede e Decoração" class="product-img">
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Decoração Corporativa</h3>
+                        <p class="product-desc">Personalize o ambiente da sua empresa. Papel de parede personalizado, adesivagem de móveis e quadros decorativos que reforçam a identidade da sua marca no espaço físico.</p>
+                        <ul class="product-features">
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Papel de Parede Personalizado</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Quadros em Canvas/PS</li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Personalização de Ambientes</li>
+                        </ul>
+                        <a href="https://wa.me/5531996563231?text=Tenho%20interesse%20em%20Decora%C3%A7%C3%A3o%20Corporativa" class="btn btn-primary" style="width: 100%;">Cotar Decoração</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding cta-final">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px; font-weight: 800;">Vamos destacar sua empresa?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">Entre em contato agora e receba uma consultoria gratuita para o seu projeto de comunicação visual em Betim.</p>
+            <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20gostaria%20de%20uma%20consultoria%20para%20minha%20empresa." class="btn btn-outline-white" style="padding: 18px 40px; font-size: 1.1rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 10px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Chamar no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo text-white">
+                        <img src="img/logo.png" alt="STILO Comunicação Visual">
+                    </a>
+                    <p>Há 14 anos transformando ideias em comunicação visual de alto impacto em Betim e região. Especialistas em fachadas, letras 3D e sinalização corporativa com fabricação própria.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-title">Principais Soluções</h4>
+                    <a href="#produtos">Fachadas em ACM</a>
+                    <a href="#produtos">Letra Caixa 3D</a>
+                    <a href="#produtos">Luminosos e Backlights</a>
+                    <a href="#produtos">Envelopamento de Frota</a>
+                    <a href="#produtos">Placas de Sinalização</a>
+                </div>
+
+                <div class="footer-links">
+                    <h4 class="footer-title">Navegação</h4>
+                    <a href="#home">Início</a>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#diferenciais">Diferenciais</a>
+                    <a href="#contato">Contato</a>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Fale Conosco</h4>
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Rua Avenca, 34<br>Jd. Alterosa 2ª Seção<br>Betim - MG, 32673-332</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.05 12.05 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.05 12.05 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="tel:+5531996563231">(31) 99656-3231</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <span>contato@stilocv.com.br</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 STILO Comunicação Visual. Todos os direitos reservados. | Betim-MG</p>
+                <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">Criado e desenvolvido por <a href="https://alextayron.com" target="_blank" style="color: var(--white); text-decoration: none; font-weight: 700;">Alex Tayron</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5531996563231?text=Ol%C3%A1%2C%20estou%20no%20site%20da%20Stilo%20e%20gostaria%20de%20atendimento." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
 
 </body>
-
 </html>
